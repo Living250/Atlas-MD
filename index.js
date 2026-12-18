@@ -568,6 +568,14 @@ const connectAtlas = async (trigger) => {
                   `${match}\n  uniquecommands: ${aliasPart},`,
               );
             }
+            
+           pluginBody = pluginBody
+              .replace(/config\.mongodb/g, "global.mongodb")
+              .replace(
+                /const\s+\{\s*userData\s*\}\s*=\s*require\(["']\.\.\/System\/MongoDB\/MongoDb_Schema\.js["']\);?/g,
+                "const userData = null;",
+              )
+              .replace(/await\s+userData\.findOne\([^)]*\)/g, "null");
 
             fs.writeFileSync(filePath, pluginBody);
             console.log(chalk.green(`[ ATLAS ] ✓ ${fileName}`));
