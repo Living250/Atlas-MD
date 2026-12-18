@@ -217,7 +217,7 @@ export default {
             if (stat.isDirectory()) {
               const subCommands = await readUniqueCommands(filePath);
               allCommands.push(...subCommands);
-            } else if (stat.isFile() && file.endsWith(".js") || file.endsWith(".cjs"))) {
+            } else if (stat.isFile() && (file.endsWith(".js") || file.endsWith(".cjs"))) {
               try {
                 const command = await import(pathToFileURL(filePath).href);
                 const cmdDefault = command.default;
