@@ -7,7 +7,7 @@ async function readcommands() {
   commands.clear();
   const cmdfile = fs
     .readdirSync("./Plugins")
-    .filter((file) => file.endsWith(".js"));
+    .filter((file) => file.endsWith(".js") || file.endsWith(".cjs"));
   for (const file of cmdfile) {
     try {
       const module = await import(`../Plugins/${file}`);
