@@ -546,10 +546,17 @@ const connectAtlas = async (trigger) => {
         try {
           const { body, statusCode } = await got(pluginUrl);
           if (statusCode == 200) {
-            const folderName = "Plugins";
-            const fileName = path.basename(pluginUrl);
-            const filePath = path.join(folderName, fileName);
-            let pluginBody = body;
+           const folderName = "Plugins";
+           let pluginBody = body;
+           let fileName = path.basename(pluginUrl);
+           if (
+             fileName.endsWith(".js") &&
+             (pluginBody.includes("module.exports") ||
+               pluginBody.includes("require("))
+           ) {
+             fileName = fileName.replace(/\.js$/, ".cjs");
+           }
+           const filePath = path.join(folderName, fileName);
 
             if (
               pluginBody.includes("alias:") &&
